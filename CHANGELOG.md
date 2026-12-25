@@ -41,7 +41,8 @@ street, with everyday use first.
 ### Removed
 - The four scenarios (Hatay, Kreuzberg, Kerala, Rocinha), which were invented
   stories.
-- The mesh animation, scroll reveals and the screenshot slideshow.
+- The mesh animation, scroll reveals and the screenshot slideshow, including its
+  six images (about 1.8 MB).
 
 ## [1.4.1] — 2026-11-19
 
