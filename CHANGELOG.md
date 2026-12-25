@@ -7,6 +7,42 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.0.0] — 2026-12-25
+
+A new website, written for the person who would start NeighbourGood for their
+street, with everyday use first.
+
+### Added
+- **Illustrated street** as the hero, under "Your street already owns a ladder".
+  The same street returns in the crisis section during a power cut, with a
+  switch between Blue Sky and Red Sky.
+- **"What do you have at home?"** picker, taken from the app's onboarding.
+- **Start one for your street:** three steps, plus texts to copy for whoever
+  could host, the group chat and the stairwell.
+- **Questions neighbours ask**, about cost, data, languages and lending.
+- **Hosting guide** (`hosting.html`) with the installer, first steps, server
+  requirements and manual install. Old links to `/#install` still work and lead
+  to the *Start one* section.
+- Own link preview image (`images/og.png`).
+
+### Changed
+- **Dark mode** shows the street at night with lit windows. The theme now
+  follows the system setting until someone uses the switch.
+- The app preview is HTML and follows the theme, replacing the slideshow.
+- The site works without JavaScript.
+- `DESIGN.md` rewritten for the new design.
+
+### Fixed
+- **Docker is needed for a real community.** The site said it was optional; the
+  install without Docker is only for trying things out.
+- **Bluetooth messages need the BitChat app**, which the site didn't mention.
+- The hosting guide says that there are no automatic backups yet.
+
+### Removed
+- The four scenarios (Hatay, Kreuzberg, Kerala, Rocinha), which were invented
+  stories.
+- The mesh animation, scroll reveals and the screenshot slideshow.
+
 ## [1.4.1] — 2026-11-19
 
 ### Changed
