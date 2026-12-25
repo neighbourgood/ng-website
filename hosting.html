@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="version" content="2.0.0">
+  <title>Host NeighbourGood for your neighbours</title>
+  <meta name="description" content="Set up NeighbourGood for your street: one command on a small rented server, an old laptop or a Raspberry Pi. Requirements, first steps and manual install.">
+  <link rel="canonical" href="https://neighbourgood.eu/hosting.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://neighbourgood.eu/hosting.html">
+  <meta property="og:title" content="Host NeighbourGood for your neighbours">
+  <meta property="og:description" content="Set up NeighbourGood for your street: one command on a small rented server, an old laptop or a Raspberry Pi. Requirements, first steps and manual install.">
+  <meta property="og:image" content="https://neighbourgood.eu/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An illustrated street with a repair café, a ladder and a cargo bike. Headline: Your street already owns a ladder">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+  <!-- Set the theme before the first paint, so dark mode doesn't flash -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme = null;
+      root.classList.add('js');
+      try { theme = localStorage.getItem('ng-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,100&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=16">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+    <header class="site-header">
+      <a href="./" class="brand" aria-label="NeighbourGood, home"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mark-tile"/><path class="mark-house" d="M16 6.5 6 14.2V25.5h7.2v-6a2.8 2.8 0 0 1 5.6 0v6H26V14.2z"/></svg><span>Neighbour<span class="brand-good">Good</span></span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="./#everyday">Everyday</a>
+        <a href="./#start">Start one</a>
+        <a href="./#crisis">In a crisis</a>
+        <a href="./#questions">Questions</a>
+        <a href="hosting.html" aria-current="page">Hosting</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Menu">
+          <a href="./#everyday">Everyday</a>
+          <a href="./#start">Start one</a>
+          <a href="./#crisis">In a crisis</a>
+          <a href="./#questions">Questions</a>
+          <a href="hosting.html" aria-current="page">Hosting</a>
+        </nav>
+      </details>
+    </header>
+
+  <main id="main">
+  <div class="host-top">
+    <div class="wrap host-intro">
+      <div class="split split-center">
+        <div>
+          <h1>So your neighbour asked you to host this</h1>
+          <p class="lead">You need a Linux machine with Docker: a small rented server, an old laptop or a Raspberry Pi. Then it’s one command.</p>
+        </div>
+        <svg class="laptop" viewBox="0 0 520 440" role="img" aria-label="An old laptop on a windowsill, switched on, next to a sleeping cat and a plant">
+          <rect class="l-wall" width="520" height="440" rx="28"/>
+          <rect class="l-trim" x="52" y="44" width="416" height="322" rx="6"/><rect x="68" y="60" width="384" height="306" fill="#fff3dc"/>
+          <rect x="68" y="60" width="66" height="306" fill="#7d78f0"/><rect x="112" y="60" width="22" height="306" fill="#645ee0"/>
+          <path d="M330 60v34" stroke="#2d1b0e" stroke-width="4"/><path d="M286 134q4-42 44-42t44 42z" fill="#c8385f"/>
+          <path d="M178 206h176q10 0 10 10v124H168V216q0-10 10-10z" fill="#2d1b0e"/><rect x="180" y="218" width="172" height="110" rx="3" fill="#cfd9ff"/>
+          <rect x="244" y="240" width="44" height="44" rx="11" fill="#4f46e5"/><path d="M266 249l-14 11v16h10v-8a4 4 0 0 1 8 0v8h10v-16z" fill="#fff"/><rect x="226" y="298" width="80" height="8" rx="4" fill="#97a7f3"/>
+          <path d="M150 340h232l14 26H136z" fill="#7a7f99"/><path d="M150 340h232l3 6H147z" fill="#a3a8bf"/><circle cx="370" cy="355" r="4" fill="#7df0b4"/>
+          <path d="M392 366q-6-52 34-54q36 0 40 34q2 20-10 20zM396 366q-14-6-10-24l-2-14 10 7h8l10-7-1 18q8 14-4 20z" fill="#2d1b0e"/><path d="M389 350q4 3 8 0" stroke="#f0a9b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M82 326h44l-7 40H89z" fill="#c8385f"/><path d="M104 326q-34-10-34-50q32 6 34 46q0-46 34-60q8 48-34 64z" fill="#2f8a5f"/>
+          <rect class="l-trim" x="32" y="366" width="456" height="18" rx="4"/><rect x="32" y="384" width="456" height="7" fill="#2d1b0e" opacity=".14"/>
+        </svg>
+      </div>
+      <div class="command">
+        <pre tabindex="0" role="region" aria-label="Install command"><code>curl -fsSL https://raw.githubusercontent.com/neighbourgood/neighbourgood/main/install.sh | bash</code></pre>
+        <p class="copy-row"><button type="button" class="btn btn-small" data-copy="code">Copy command</button><span role="status"></span></p>
+      </div>
+    </div>
+  </div>
+
+    <div class="section">
+      <div class="wrap split">
+        <section>
+          <h2 class="h2-small">After the command finishes</h2>
+          <ol class="host-steps">
+            <li><h3>Open the app</h3><p>Go to port 3800 on your server and sign up. A short guide helps you create the community.</p></li>
+            <li><h3>Give it an address</h3><p>Before neighbours join, point a domain at the server and turn on HTTPS. The <a href="https://github.com/neighbourgood/neighbourgood/blob/main/docs/self-hosting.md">full guide</a> has ready examples for nginx and Caddy.</p></li>
+            <li><h3>Hand over the invite link</h3><p>Create it on the community page and send it to the neighbour who asked you.</p></li>
+            <li><h3>Set up backups</h3><p>There are no automatic backups yet. The full guide shows how to save the database and the uploaded pictures. To update, run the installer again.</p></li>
+          </ol>
+        </section>
+        <section>
+          <h2 class="h2-small">What the machine needs</h2>
+          <div class="table-scroll"><table>
+            <thead><tr><th scope="col">Part</th><th scope="col">Enough</th><th scope="col">Comfortable</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Processor</th><td>1 core</td><td>2 cores</td></tr>
+              <tr><th scope="row">Memory</th><td>1&nbsp;GB</td><td>2&nbsp;GB</td></tr>
+              <tr><th scope="row">Disk</th><td>5&nbsp;GB</td><td>20&nbsp;GB</td></tr>
+              <tr><th scope="row">System</th><td>Any modern Linux</td><td>Ubuntu 22.04 or newer</td></tr>
+              <tr><th scope="row">Docker</th><td>24 with Compose v2</td><td>Latest</td></tr>
+              <tr><th scope="row">Open ports</th><td>80 and 443</td><td>Also 22 for SSH</td></tr>
+            </tbody>
+          </table></div>
+          <p>A rented server at around 5&nbsp;€ a month is plenty, and can host several neighbourhoods. The optional AI features need more: at least 4&nbsp;cores and 8&nbsp;GB of memory.</p>
+          <p>Without Docker, the installer starts a version for trying things out. Don’t use that one for a real community.</p>
+        </section>
+      </div>
+    </div>
+
+    <section id="manual" class="section section-sand">
+      <div class="wrap split split-center">
+        <div>
+          <h2 class="h2-small">Prefer to do it by hand?</h2>
+          <p>Clone the repository, set a secret key and start Docker Compose. The images are ready-made for amd64 and arm64, so nothing is built on your machine.</p>
+          <p>Inside: SvelteKit, FastAPI and PostgreSQL. The API runs on port 8300, with its docs at :8300/docs.</p>
+        </div>
+        <div class="command">
+          <pre tabindex="0" role="region" aria-label="Manual install commands"><code>git clone https://github.com/neighbourgood/neighbourgood.git
+cd neighbourgood
+cp .env.example .env
+echo "NG_SECRET_KEY=$(openssl rand -hex 32)" &gt;&gt; .env
+docker compose up -d</code></pre>
+          <p class="copy-row"><button type="button" class="btn btn-small" data-copy="code">Copy commands</button><span role="status"></span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer-small">
+    <div class="wrap">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./">Homepage</a>
+        <a href="https://github.com/neighbourgood/neighbourgood">GitHub</a>
+        <a href="https://github.com/neighbourgood/neighbourgood#readme">Documentation</a>
+        <a href="https://github.com/neighbourgood/neighbourgood/issues">Report an issue</a>
+        <a href="https://github.com/neighbourgood/neighbourgood/blob/main/LICENSE">Free software, GPL-3.0</a>
+      </nav>
+      <p class="maintainer">NeighbourGood is maintained by <a href="https://github.com/richardkfm">richardkfm</a>, who also makes <a href="https://github.com/richardkfm/horizon">Horizon</a>, guides for everyday autonomy, and <a href="https://github.com/richardkfm/moral-core">Moral Core</a>, ethical guidance for AI agents.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=2" defer></script>
+</body>
+</html>
