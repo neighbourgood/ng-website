@@ -23,6 +23,8 @@ street, with everyday use first.
 - **Hosting guide** (`hosting.html`) with the installer, first steps, server
   requirements and manual install. Old links to `/#install` still work and lead
   to the *Start one* section.
+- **Note about the maintainer** in the footer, with links to their GitHub
+  profile, Horizon and Moral Core.
 - Own link preview image (`images/og.png`).
 
 ### Changed

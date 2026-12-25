@@ -488,6 +488,8 @@ tbody th { font-weight: 600; }
 .footer-cta + .footer-links { padding-top: 24px; border-top: 1px solid var(--footer-line); }
 .footer-links a { padding: 8px 0; color: #dcdaff; }
 .footer-links a:hover { color: #fff; }
+.maintainer { margin-top: 20px; max-width: 44em; color: #dcdaff; font-size: 16px; }
+.maintainer a { color: #fff; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1279px) {
